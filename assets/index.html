@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'">
+  <title>Math Coach</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <div>
+        <p class="eyebrow">LOCAL TRAINING HARNESS</p>
+        <h1>Math Coach</h1>
+      </div>
+    </div>
+    <div class="mode-cluster" aria-live="polite">
+      <span id="modeBadge" class="mode-badge hard-lock">HARD_LOCK</span>
+      <span id="sessionState" class="session-state">尚未开始</span>
+      <button id="exitButton" class="quiet-button manager-only" type="button" disabled hidden>封存会话</button>
+    </div>
+  </header>
+
+  <div id="tokenWarning" class="token-warning" hidden>
+    缺少本地访问令牌。请从 Math Coach 启动器提供的地址重新打开本页。
+  </div>
+
+  <div id="hintNotice" class="hint-notice" hidden role="status">
+    <strong>本回合为 HINT_ONCE。</strong>
+    允许显示一次受检查的局部提示；这一回合不具有 HARD_LOCK 的绝对输出保证，完成后会自动恢复硬锁。
+  </div>
+
+  <main class="workspace" aria-label="Math Coach 训练界面">
+    <aside class="control-panel" aria-label="题目与尝试输入">
+      <section class="panel-section setup-section manager-only" hidden>
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>建立训练题</h2>
+            <p>初始化只返回封闭检查结果，不显示模型正文。</p>
+          </div>
+        </div>
+        <form id="problemForm">
+          <label for="problemStatement">题目原文</label>
+          <textarea id="problemStatement" rows="6" required placeholder="完整粘贴题目条件与所求结论"></textarea>
+          <button class="primary-button" type="submit">保存并开始 HARD_LOCK</button>
+        </form>
+        <dl class="id-readout" aria-label="当前训练标识">
+          <div><dt>题目</dt><dd id="problemIdLabel">—</dd></div>
+          <div><dt>会话</dt><dd id="sessionIdLabel">—</dd></div>
+        </dl>
+        <div class="manager-actions">
+          <button id="createLearnerLinkButton" class="secondary-button" type="button" disabled>生成/轮换学习者链接</button>
+          <button id="revokeLearnerLinkButton" class="secondary-button" type="button" disabled>撤销学习者链接</button>
+          <button id="managerHintButton" class="secondary-button" type="button" disabled>批准一次提示</button>
+          <button id="loadAuditButton" class="secondary-button" type="button" disabled>查看权限审计</button>
+          <label for="learnerLink">学习者链接</label>
+          <textarea id="learnerLink" rows="3" readonly placeholder="建立会话后生成"></textarea>
+          <pre id="permissionAudit" hidden aria-live="polite"></pre>
+        </div>
+      </section>
+
+      <section id="attemptSection" class="panel-section learner-only" aria-disabled="true" hidden>
+        <div class="section-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h2>提交你的下一步</h2>
+            <p>先写做法，再写依据。</p>
+          </div>
+        </div>
+        <form id="turnForm">
+          <label for="turnKind">输入类型</label>
+          <select id="turnKind" disabled>
+            <option value="attempt">尝试</option>
+            <option value="calculation">指定计算</option>
+            <option value="reflection">反思</option>
+          </select>
+
+          <label for="attemptRole">尝试在路线中的角色</label>
+          <select id="attemptRole" disabled>
+            <option value="local_step">局部步骤：只检查当前一步</option>
+            <option value="exploratory_idea">探索想法：辅助命题、推广、特殊情形、类比或反例测试</option>
+            <option value="conclusion">最终结论：先核对完整依赖链</option>
+          </select>
+          <p class="field-note">最终结论之前，先把逐项核对后的路线作为 checkpoint 局部步骤提交。它通过且所有义务闭合后，系统才判断一次结论；若要再次提交结论，需要先补充新步骤和新 checkpoint。</p>
+
+          <div class="split-fields">
+            <div>
+              <label for="nodeKind">这一步是什么</label>
+              <select id="nodeKind" disabled>
+                <option value="claim">主张 claim</option>
+                <option value="strategy">路线 strategy</option>
+                <option value="operation">操作 operation</option>
+                <option value="result">中间结果 result</option>
+                <option value="question">问题 question</option>
+                <option value="subgoal">子目标 subgoal</option>
+                <option value="checkpoint">检查点 checkpoint</option>
+                <option value="insight">反思所得 insight</option>
+              </select>
+            </div>
+            <div>
+              <label for="namedBranchSelect">点名一条旧分支</label>
+              <select id="namedBranchSelect" disabled>
+                <option value="">不带入旧分支</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ideaFields" class="calculation-fields" hidden>
+            <label for="ideaType">探索类型</label>
+            <select id="ideaType">
+              <option value="strategy">strategy</option>
+              <option value="auxiliary_claim">auxiliary_claim</option>
+              <option value="generalization">generalization</option>
+              <option value="special_case">special_case</option>
+              <option value="analogy">analogy</option>
+              <option value="counterexample_test">counterexample_test</option>
+              <option value="reduction">reduction</option>
+            </select>
+            <label for="connectionTargetId">要推进或连接的现有节点</label>
+            <input id="connectionTargetId" type="text" autocomplete="off" placeholder="例如 node-12">
+            <label for="connectionReason">它使用哪条条件、推进哪个目标，以及为什么有关</label>
+            <textarea id="connectionReason" rows="4" placeholder="这些联系必须由你提出"></textarea>
+          </div>
+
+          <div id="calculationFields" class="calculation-fields" hidden>
+            <label for="anchorNode">引用的用户节点</label>
+            <input id="anchorNode" type="text" autocomplete="off" placeholder="例如 node-12">
+            <label for="calculationEngine">计算引擎</label>
+            <select id="calculationEngine">
+              <option value="python">Python：numeric evaluate</option>
+              <option value="wolfram">Wolfram：受限操作 DSL</option>
+            </select>
+            <div id="wolframFields" class="wolfram-fields" hidden>
+              <label for="calculationOperation">Wolfram 机械操作</label>
+              <select id="calculationOperation">
+                <option value="simplify">simplify</option>
+                <option value="expand">expand</option>
+                <option value="factor">factor</option>
+                <option value="cancel">cancel</option>
+                <option value="substitute">substitute</option>
+                <option value="differentiate">differentiate</option>
+                <option value="integrate">integrate</option>
+              </select>
+            </div>
+            <label for="calculationExpression">用户给出的表达式</label>
+            <input id="calculationExpression" type="text" autocomplete="off" placeholder="Python 只做数值计算；Wolfram 只执行所选机械操作">
+            <div id="wolframVariableFields" class="split-fields" hidden>
+              <div>
+                <label for="calculationVariable">变量</label>
+                <input id="calculationVariable" type="text" autocomplete="off" placeholder="可选">
+              </div>
+              <div>
+                <label for="calculationValue">代入值</label>
+                <input id="calculationValue" type="text" autocomplete="off" placeholder="可选">
+              </div>
+            </div>
+          </div>
+
+          <div id="reflectionFields" class="reflection-fields" hidden>
+            <label for="reflectionMode">反思方式</label>
+            <select id="reflectionMode">
+              <option value="experience_card">记录自己的反思或经验卡</option>
+              <option value="research_incubation">研究孵化：围绕已提出对象反问、整理障碍或形成条件性猜想</option>
+            </select>
+            <div id="experienceCardFields">
+              <label for="experienceTitle">经验卡标题（可选）</label>
+              <input id="experienceTitle" type="text" maxlength="120" autocomplete="off" placeholder="例如：含分母时先检查定义域">
+              <p class="field-note">填写标题后会生成一张待确认经验卡；反思正文不会出现在其他题目的卡片列表中。</p>
+            </div>
+            <div id="researchIncubationFields" hidden>
+              <label for="incubationType">孵化方式</label>
+              <select id="incubationType">
+                <option value="targeted_question">提出一个针对性问题</option>
+                <option value="obstacle_map">整理当前障碍</option>
+                <option value="conditional_conjecture">形成一个待确认的条件性猜想</option>
+              </select>
+              <label for="incubationAnchorIds">引用一至两个自己已经提出的节点</label>
+              <input id="incubationAnchorIds" type="text" autocomplete="off" placeholder="例如 node-12, node-18">
+              <p class="field-note">系统只能引用这些用户节点；不会新增对象、方法、引理、路线或答案。条件性猜想不会自动写入图谱，必须由你确认并重新提交。</p>
+            </div>
+          </div>
+
+          <label for="turnContent">具体步骤与理由</label>
+          <textarea id="turnContent" rows="7" disabled placeholder="例如：我先把……移到左边，因为……；接着我想检查……"></textarea>
+          <button id="routeSummaryButton" class="secondary-button" type="button" disabled>梳理当前活动分支</button>
+          <button id="submitTurn" class="primary-button" type="submit" disabled>提交检查</button>
+        </form>
+      </section>
+
+      <section class="panel-section experience-section" hidden>
+        <div class="section-heading compact">
+          <span class="step-number">03</span>
+          <div>
+            <h2>经验卡</h2>
+            <p>只列标题；由你决定是否带入。</p>
+          </div>
+        </div>
+        <div id="experienceCards" class="experience-list">
+          <p class="empty-copy">暂无可用经验卡。</p>
+        </div>
+      </section>
+
+      <section class="panel-section completion-section manager-only" hidden>
+        <div class="section-heading compact">
+          <span class="step-number">04</span>
+          <div>
+            <h2>总结 / 复盘</h2>
+            <p>先做封闭完成检查，再决定是否越过硬锁边界。</p>
+          </div>
+        </div>
+        <label for="completionPolicy">完成标准</label>
+        <select id="completionPolicy" disabled>
+          <option value="lenient">宽松：ROUTE_READY</option>
+          <option value="strict">严格：VERIFIED_SOLVED</option>
+        </select>
+        <button id="completionReviewButton" class="secondary-button" type="button" disabled>检查能否完整复盘</button>
+        <div id="completionStatus" class="completion-status" role="status">
+          尚未请求完成检查。
+        </div>
+        <div id="completionConfirmation" class="completion-confirmation" hidden>
+          <strong>确认离开 HARD_LOCK</strong>
+          <p>确认后才会生成模型复盘正文。评估与当前图谱快照绑定；任何新回合或路线图变化都会使它失效。</p>
+          <label class="boundary-confirm-label">
+            <input id="completionBoundaryCheck" type="checkbox">
+            我理解：本复盘不属于 HARD_LOCK 的绝对输出保证。
+          </label>
+          <button id="confirmCompletionReviewButton" class="primary-button" type="button" disabled>确认生成并封存</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="feedback-panel" aria-label="安全反馈">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">SAFE VISIBLE OUTPUT</p>
+          <h2>训练记录</h2>
+        </div>
+        <button id="refreshButton" class="icon-button" type="button" disabled aria-label="刷新训练快照" title="刷新训练快照">↻</button>
+      </header>
+
+      <div id="receiptBanner" class="receipt-banner" role="status" aria-live="assertive" hidden>
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <strong>已接收，正在检查</strong>
+          <p id="receiptDetail">正在运行 Coach 与独立 Leak Guard。</p>
+        </div>
+        <button id="resumeJobButton" class="small-button receipt-action" type="button" hidden disabled>继续查询任务</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+        保存一道题目后开始训练。系统不会在你提交第一步前给出提示。
+      </div>
+
+      <div id="transcript" class="transcript" aria-live="polite" aria-label="经过安全渲染的训练记录">
+        <div class="empty-state">
+          <div class="empty-symbol" aria-hidden="true">∴</div>
+          <h3>先写下你要训练的题目</h3>
+          <p>这里不接收模型流式文本，只呈现后端标记为 safe_visible 的内容。</p>
+        </div>
+      </div>
+
+      <article id="postSolutionReview" class="post-solution-review" hidden aria-label="解题后完整复盘">
+        <div class="post-review-warning">
+          本复盘不属于 HARD_LOCK 的绝对输出保证。
+        </div>
+        <pre id="postSolutionReviewBody"></pre>
+      </article>
+    </section>
+
+    <aside class="map-panel" aria-label="尝试路线图">
+      <header class="panel-header map-header">
+        <div>
+          <p class="eyebrow">ATTEMPT GRAPH</p>
+          <h2>路线图</h2>
+        </div>
+        <div class="map-legend" aria-label="节点图例">
+          <span><i class="origin-dot user"></i>用户</span>
+          <span><i class="origin-dot coach"></i>Coach</span>
+          <span><i class="origin-dot tool"></i>工具</span>
+        </div>
+      </header>
+
+      <div class="graph-frame">
+        <svg id="attemptGraph" role="img" aria-labelledby="graphTitle graphDescription" viewBox="0 0 720 420" preserveAspectRatio="xMinYMin meet">
+          <title id="graphTitle">当前题目的尝试路线图</title>
+          <desc id="graphDescription">按分支显示用户尝试、障碍、折返与合并位置。</desc>
+          <defs>
+            <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L8,4 L0,8 Z" class="arrow-head"></path>
+            </marker>
+          </defs>
+          <g id="graphLayer"></g>
+        </svg>
+        <p id="graphEmpty" class="graph-empty">提交第一条尝试后，路线会出现在这里。</p>
+      </div>
+
+      <section class="graph-controls learner-only" aria-label="纠正路线图" hidden>
+        <details open>
+          <summary>分支操作</summary>
+          <form id="branchCreateForm" class="stacked-form branch-create-form">
+            <label for="newBranchName">新建/分叉路线</label>
+            <input id="newBranchName" type="text" autocomplete="off" placeholder="新路线名称" disabled>
+            <label for="branchFromNode">从哪个节点分叉（可选）</label>
+            <select id="branchFromNode" disabled><option value="">从空路线开始</option></select>
+            <button type="submit" class="small-button" disabled>新建并切换</button>
+          </form>
+          <form id="branchSwitchForm" class="inline-form">
+            <label for="branchSelect">当前分支</label>
+            <select id="branchSelect" disabled><option value="">暂无分支</option></select>
+            <button type="submit" class="small-button" disabled>切换</button>
+          </form>
+          <form id="branchRenameForm" class="inline-form">
+            <label for="branchName">重命名</label>
+            <input id="branchName" type="text" autocomplete="off" placeholder="新的分支名称" disabled>
+            <button type="submit" class="small-button" disabled>保存</button>
+          </form>
+          <form id="branchPauseForm" class="inline-form">
+            <span>暂停所选非当前分支</span>
+            <button type="submit" class="small-button" disabled>暂停</button>
+          </form>
+        </details>
+
+        <details>
+          <summary>纠正连线</summary>
+          <form id="edgeCorrectionForm" class="stacked-form">
+            <label for="edgeSelect">要纠正的连线</label>
+            <select id="edgeSelect" disabled><option value="">暂无连线</option></select>
+            <div class="split-fields">
+              <div>
+                <label for="edgeSource">新起点</label>
+                <select id="edgeSource" disabled><option value="">节点</option></select>
+              </div>
+              <div>
+                <label for="edgeTarget">新终点</label>
+                <select id="edgeTarget" disabled><option value="">节点</option></select>
+              </div>
+            </div>
+            <label for="edgeType">新关系</label>
+            <select id="edgeType" disabled>
+              <option value="derives_from">derives_from</option>
+              <option value="depends_on">depends_on</option>
+              <option value="supports">supports</option>
+              <option value="contradicts">contradicts</option>
+              <option value="blocks">blocks</option>
+              <option value="resolves">resolves</option>
+              <option value="alternative_to">alternative_to</option>
+              <option value="refines">refines</option>
+              <option value="revisits">revisits</option>
+              <option value="contributes_to">contributes_to</option>
+              <option value="equivalent_to">equivalent_to</option>
+              <option value="possibly_equivalent_to">possibly_equivalent_to</option>
+            </select>
+            <button type="submit" class="small-button" disabled>提交纠正</button>
+          </form>
+        </details>
+
+        <details>
+          <summary>确认候选合并</summary>
+          <form id="mergeForm" class="stacked-form merge-form">
+            <label for="mergeSelect">候选关系</label>
+            <select id="mergeSelect" disabled><option value="">暂无候选</option></select>
+            <label for="mergeBranchSelect">待合并分支</label>
+            <select id="mergeBranchSelect" disabled><option value="">先选择候选关系</option></select>
+            <p id="mergeCandidateNote" class="field-note">候选边只允许合并与其端点相连、且不是当前默认分支的其他分支。</p>
+            <button type="submit" class="small-button" disabled>确认合并</button>
+          </form>
+        </details>
+      </section>
+    </aside>
+  </main>
+
+  <template id="safeMessageTemplate">
+    <article class="safe-message">
+      <header>
+        <span class="message-kind"></span>
+        <time></time>
+      </header>
+      <p class="message-text"></p>
+      <p class="message-detail" hidden></p>
+    </article>
+  </template>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
