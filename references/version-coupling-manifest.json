@@ -1,0 +1,2039 @@
+{
+  "schema_version": "skill-version-coupling-manifest/v1",
+  "skill_name": "math-coach",
+  "current_generation": "math-coach-v1.13.1",
+  "historical_generations": [
+    "math-coach-v1.12.2",
+    "math-coach-v1.13"
+  ],
+  "generation_tokens": [
+    {
+      "token": "math-coach/v1.12",
+      "generation": "shared"
+    },
+    {
+      "token": "math-coach/v1.11",
+      "generation": "shared"
+    },
+    {
+      "token": "host-atomic-spans/v1",
+      "generation": "shared"
+    },
+    {
+      "token": "math-coach-final-visible/v1",
+      "generation": "shared"
+    },
+    {
+      "token": "math-coach-final-visible/v2",
+      "generation": "shared"
+    },
+    {
+      "token": "math-coach-review-fee-recovery/v1",
+      "generation": "shared"
+    },
+    {
+      "token": "math-coach/v1.13",
+      "generation": "current"
+    },
+    {
+      "token": "check-only-v1",
+      "generation": "current"
+    },
+    {
+      "token": "check-only-v2",
+      "generation": "current"
+    },
+    {
+      "token": "check-only-v3",
+      "generation": "current"
+    },
+    {
+      "token": "check-only-render/v1",
+      "generation": "current"
+    },
+    {
+      "token": "check-only-render/v2",
+      "generation": "current"
+    },
+    {
+      "token": "check-only-render/v3",
+      "generation": "current"
+    },
+    {
+      "token": "private-check-evidence/v1",
+      "generation": "current"
+    },
+    {
+      "token": "private-check-evidence/v2",
+      "generation": "current"
+    },
+    {
+      "token": "private-check-verdict-evidence/v1",
+      "generation": "current"
+    },
+    {
+      "token": "private-check-verdict-evidence/v2",
+      "generation": "current"
+    },
+    {
+      "token": "confirmed-private-task-repair/v1",
+      "generation": "current"
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "current-instructions",
+      "path": "SKILL.md",
+      "generation": "math-coach-v1.13.1",
+      "kind": "instruction",
+      "source": "candidate"
+    },
+    {
+      "id": "current-compatibility-contract",
+      "path": "SKILL.md",
+      "generation": "math-coach-v1.13.1",
+      "kind": "compatibility",
+      "source": "candidate"
+    },
+    {
+      "id": "current-coupling-schema",
+      "path": "references/version-coupling-manifest.json",
+      "generation": "math-coach-v1.13.1",
+      "kind": "schema",
+      "source": "candidate"
+    },
+    {
+      "id": "historical-instructions",
+      "path": "SKILL.md",
+      "generation": "math-coach-v1.12.2",
+      "kind": "instruction",
+      "source": "baseline"
+    },
+    {
+      "id": "dsh-runtime-entry",
+      "path": "scripts/windows-dsh-runtime/plugin.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "dispatcher",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-runtime-python",
+      "path": "scripts/windows-dsh-runtime/math-checker.py",
+      "generation": "math-coach-v1.13.1",
+      "kind": "validator",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-budget-schema",
+      "path": "scripts/windows-dsh-runtime/budget-journal.cjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "schema",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-runtime-host",
+      "path": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "runner",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-computation-session",
+      "path": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "runner",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-computation-backend",
+      "path": "scripts/windows-dsh-runtime/calculation-backend.py",
+      "generation": "math-coach-v1.13.1",
+      "kind": "runner",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-typed-computation-schema",
+      "path": "scripts/windows-dsh-runtime/calculation-request.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "schema",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-collector-stage-dispatch",
+      "path": "scripts/windows-dsh-runtime/collector-stage-policy.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "dispatcher",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-final-visible-schema",
+      "path": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "schema",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-certificate-construction",
+      "path": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "validator",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-review-structure-construction",
+      "path": "scripts/windows-dsh-runtime/review-structure.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "validator",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-settled-negative-review-rejection",
+      "path": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "validator",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-final-visible-fee-recovery-schema-v2",
+      "path": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "schema",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-generic-output-layout-validator",
+      "path": "scripts/windows-dsh-runtime/output-layout.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "validator",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-check-only-plan-dispatch",
+      "path": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "dispatcher",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-private-check-evidence-schema",
+      "path": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "schema",
+      "source": "candidate"
+    },
+    {
+      "id": "dsh-private-check-review-validator",
+      "path": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "generation": "math-coach-v1.13.1",
+      "kind": "validator",
+      "source": "candidate"
+    },
+    {
+      "id": "baseline-v1130-instruction",
+      "path": "SKILL.md",
+      "generation": "math-coach-v1.13",
+      "kind": "instruction",
+      "source": "baseline"
+    }
+  ],
+  "components": [
+    {
+      "path": "SKILL.md",
+      "classification": "upgrade",
+      "rationale": "Updated current Windows+DSH contract; default/Codex behavior is preserved."
+    },
+    {
+      "path": "agents/openai.yaml",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "assets/app.js",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "assets/index.html",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "assets/styles.css",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/attempt-graph.md",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/harness-contract.md",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/observer-data-dictionary.md",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/observer-phases.json",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/operations.md",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/security-model.md",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/terminology-registry.json",
+      "classification": "upgrade",
+      "rationale": "Current-generation v1.13.0 migration history for the existing dsh_delivery_gate identity; no new persistent concept, alias or release generation."
+    },
+    {
+      "path": "references/terminology.md",
+      "classification": "upgrade",
+      "rationale": "Current-generation definition of the existing dsh_delivery_gate includes subordinate v1/v3 dispatch, private evidence and distinct bounded repair qualifications; default profiles, authority and retained history remain unchanged."
+    },
+    {
+      "path": "references/training-policy.md",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "references/version-coupling-manifest.json",
+      "classification": "upgrade",
+      "rationale": "Source-bound optional check-only presentation, known-verdict inventory and compatible legacy/calculation behavior in the current Windows DSH generation."
+    },
+    {
+      "path": "references/windows-dsh-compatibility.md",
+      "classification": "upgrade",
+      "rationale": "Updated current Windows+DSH contract; default/Codex behavior is preserved."
+    },
+    {
+      "path": "references/windows-dsh-runtime.md",
+      "classification": "upgrade",
+      "rationale": "Current-generation migration describes separate v1/v3 protocols, frozen private evidence and selected/history review coverage; default and standalone Codex behavior and the original public parts contract remain explicit."
+    },
+    {
+      "path": "scripts/check_rational_identity.ps1",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/launch_math_coach.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/__init__.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/calculator.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/context.py",
+      "classification": "upgrade",
+      "rationale": "Exact same UTF-8 byte count and budget estimate; plain ASCII avoids temporary encoded bytes."
+    },
+    {
+      "path": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/graph.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/policy.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/observer_run.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_acceptance.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_completion_review.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_context_closure.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_core.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_dsh_rational_identity.ps1",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_engine_regressions.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_frontend_static.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_hard_lock_canary.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_managed_v13.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_ordinary_chat_policy.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_problem_initialization.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_protocol.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_runtime_hardening.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/tests/test_wolfram_hardening.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/validate_terminology.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/affine-sign.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/author-execution.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/budget-journal.cjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/calculation-backend.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/calculation-request.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation upgrade: retain null-operator check-only-v1 and the original public parts path; freeze private evidence, require explicit check-only-v3 receipt selection and retain audit and bounded repair state without resetting limits."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/calculation-tool.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/coaching-contract.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/collector-policy.md",
+      "classification": "upgrade",
+      "rationale": "Current-generation upgrade: document the same host-owned v1/v3 dispatch, explicit current evidence and retained history, null-verification judgments and independent full-review obligations without granting permission from successful calculation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/collector-stage-policy.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/deepseek-wire.cjs",
+      "classification": "upgrade",
+      "rationale": "Consolidated official SDK protocol and native usage compatibility in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/direct-user.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/domain-parser.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/draft-recovery.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/expression-support.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/finite-sum.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Current Windows DSH generic verified-loading candidate; preserved initialization behavior remains separately reviewed."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/math-checker.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/math-tools.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation upgrade with protocol dispatch before execution: the existing quote-only PLAN wire selects null-operator check-only-v1 or admitted internal-calculation check-only-v3; check-only-v2 remains a separate explicitly bound compatibility shape, never a historical route or a mixed-schema packet."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/native-response.mjs",
+      "classification": "upgrade",
+      "rationale": "Source-bound optional check-only presentation, known-verdict inventory and compatible legacy/calculation behavior in the current Windows DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation upgrade: enforce private receipt identity, original-expression leaf and condition coverage, both complete reviews and distinct bounded draft/task repair qualifications; ordinary support certificates and the public computation path remain required."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/output-layout.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/persistent-guard.cjs",
+      "classification": "upgrade",
+      "rationale": "Consolidated official SDK protocol and native usage compatibility in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/plugin.mjs",
+      "classification": "upgrade",
+      "rationale": "Official SDK lifecycle repair in current Windows DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/prefix-validator.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/private-retry-tools.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/quote-repair.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/rational-order.py",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "classification": "upgrade",
+      "rationale": "Updated current Windows+DSH contract; default/Codex behavior is preserved."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/review-structure.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/revision-request.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/skill-session-policy.mjs",
+      "classification": "upgrade",
+      "rationale": "Official SDK lifecycle repair in current Windows DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/source-premises.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Source-bound optional check-only presentation, known-verdict inventory and compatible legacy/calculation behavior in the current Windows DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/substitution-sources.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/tool-router.mjs",
+      "classification": "upgrade",
+      "rationale": "Generic official SDK terminal/replay compatibility, private attested-turn authoring, or materialized REVIEW guidance in the current DSH generation."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/user-attestation.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/visible-history.mjs",
+      "classification": "shared_stable",
+      "rationale": "Exact baseline bytes and contract are reused by both generations."
+    },
+    {
+      "path": "scripts/windows-dsh-runtime/native-stream-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Shared mechanical native terminal/replay validator and ordinal-preserving projection; metadata never certifies mathematical release."
+    },
+    {
+      "path": "scripts/tests/test_ascii_tokens.py",
+      "classification": "upgrade",
+      "rationale": "Full Unicode scalar, ASCII rounding, subclass and exception parity checks."
+    }
+  ],
+  "edges": [
+    {
+      "from": "SKILL.md",
+      "to": "references/attempt-graph.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/harness-contract.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/observer-data-dictionary.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/observer-phases.json",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/operations.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/security-model.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/terminology.md",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/training-policy.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "references/windows-dsh-compatibility.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "scripts/launch_math_coach.py",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "SKILL.md",
+      "to": "scripts/observer_run.py",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "references/operations.md",
+      "to": "scripts/launch_math_coach.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "references/terminology-registry.json",
+      "to": "references/terminology.md",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "references/windows-dsh-compatibility.md",
+      "to": "references/training-policy.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "references/windows-dsh-compatibility.md",
+      "to": "scripts/check_rational_identity.ps1",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "scripts/launch_math_coach.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/launch_math_coach.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/__init__.py",
+      "to": "scripts/math_coach/calculator.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/__init__.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/__init__.py",
+      "to": "scripts/math_coach/context.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/__init__.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/__init__.py",
+      "to": "scripts/math_coach/graph.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/__init__.py",
+      "to": "scripts/math_coach/policy.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/calculator.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/context.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/db.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/db.py",
+      "to": "scripts/math_coach/graph.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/calculator.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/context.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/graph.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/policy.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/engine.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/graph.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/policy.py",
+      "to": "scripts/math_coach/calculator.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/policy.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/server.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/math_coach/server.py",
+      "to": "scripts/math_coach/policy.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_acceptance.py",
+      "to": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_acceptance.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_acceptance.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_acceptance.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_acceptance.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_acceptance.py",
+      "to": "scripts/tests/test_core.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_completion_review.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_completion_review.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_completion_review.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_context_closure.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_context_closure.py",
+      "to": "scripts/math_coach/context.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_context_closure.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_core.py",
+      "to": "scripts/math_coach/calculator.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_core.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_core.py",
+      "to": "scripts/math_coach/context.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_core.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_core.py",
+      "to": "scripts/math_coach/graph.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_core.py",
+      "to": "scripts/math_coach/policy.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_dsh_rational_identity.ps1",
+      "to": "scripts/check_rational_identity.ps1",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_engine_regressions.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_engine_regressions.py",
+      "to": "scripts/math_coach/context.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_engine_regressions.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_engine_regressions.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_engine_regressions.py",
+      "to": "scripts/math_coach/graph.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_hard_lock_canary.py",
+      "to": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_hard_lock_canary.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_hard_lock_canary.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_hard_lock_canary.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_hard_lock_canary.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_hard_lock_canary.py",
+      "to": "scripts/tests/test_acceptance.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_managed_v13.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_managed_v13.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_managed_v13.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_managed_v13.py",
+      "to": "scripts/math_coach/policy.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_managed_v13.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_ordinary_chat_policy.py",
+      "to": "SKILL.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "scripts/tests/test_ordinary_chat_policy.py",
+      "to": "references/harness-contract.md",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_ordinary_chat_policy.py",
+      "to": "references/operations.md",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_ordinary_chat_policy.py",
+      "to": "references/security-model.md",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_ordinary_chat_policy.py",
+      "to": "references/training-policy.md",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_problem_initialization.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_problem_initialization.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_problem_initialization.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_protocol.py",
+      "to": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_protocol.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_protocol.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_protocol.py",
+      "to": "scripts/math_coach/engine.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_protocol.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_runtime_hardening.py",
+      "to": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_runtime_hardening.py",
+      "to": "scripts/math_coach/constants.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_runtime_hardening.py",
+      "to": "scripts/math_coach/db.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_runtime_hardening.py",
+      "to": "scripts/math_coach/server.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_wolfram_hardening.py",
+      "to": "scripts/math_coach/appserver.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/tests/test_wolfram_hardening.py",
+      "to": "scripts/math_coach/calculator.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/validate_terminology.py",
+      "to": "SKILL.md",
+      "classification": "upgrade",
+      "rationale": "Current contract dependency is explicitly classified; no frozen legacy dispatch."
+    },
+    {
+      "from": "scripts/validate_terminology.py",
+      "to": "references/terminology-registry.json",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/validate_terminology.py",
+      "to": "references/terminology.md",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/affine-sign.py",
+      "to": "scripts/windows-dsh-runtime/expression-support.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "to": "scripts/windows-dsh-runtime/calculation-request.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "to": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "to": "scripts/windows-dsh-runtime/output-layout.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/calculation-tool.mjs",
+      "to": "scripts/windows-dsh-runtime/calculation-request.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "to": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "to": "scripts/windows-dsh-runtime/source-premises.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "to": "scripts/windows-dsh-runtime/substitution-sources.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/domain-parser.py",
+      "to": "scripts/windows-dsh-runtime/finite-sum.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/draft-recovery.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/expression-support.py",
+      "to": "scripts/windows-dsh-runtime/finite-sum.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "to": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "to": "scripts/windows-dsh-runtime/coaching-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation generic loading and existing initialization dependency; no historical source is changed."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation generic loading and existing initialization dependency; no historical source is changed."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "to": "scripts/windows-dsh-runtime/direct-user.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation generic loading and existing initialization dependency; no historical source is changed."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/math-checker.py",
+      "to": "scripts/windows-dsh-runtime/finite-sum.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/math-checker.py",
+      "to": "scripts/windows-dsh-runtime/rational-order.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/math-tools.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/native-response.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/output-layout.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/quote-repair.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/source-premises.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/substitution-sources.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/certificate-prevalidation.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/coaching-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/collector-stage-policy.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/draft-recovery.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/native-response.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/prefix-validator.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "to": "scripts/windows-dsh-runtime/review-structure.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-response.mjs",
+      "to": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-response.mjs",
+      "to": "scripts/windows-dsh-runtime/draft-recovery.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-response.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-response.mjs",
+      "to": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "to": "scripts/windows-dsh-runtime/calculation-request.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/atomic-layout.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/draft-recovery.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/review-structure.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-layout.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/persistent-guard.cjs",
+      "to": "scripts/windows-dsh-runtime/budget-journal.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/persistent-guard.cjs",
+      "to": "scripts/windows-dsh-runtime/deepseek-wire.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/persistent-guard.cjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/plugin.mjs",
+      "to": "scripts/windows-dsh-runtime/calculation-tool.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/plugin.mjs",
+      "to": "scripts/windows-dsh-runtime/coaching-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/plugin.mjs",
+      "to": "scripts/windows-dsh-runtime/math-tools.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/plugin.mjs",
+      "to": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/plugin.mjs",
+      "to": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/plugin.mjs",
+      "to": "scripts/windows-dsh-runtime/skill-session-policy.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/private-retry-tools.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/quote-repair.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/rational-order.py",
+      "to": "scripts/windows-dsh-runtime/affine-sign.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/rational-order.py",
+      "to": "scripts/windows-dsh-runtime/domain-parser.py",
+      "classification": "shared_stable",
+      "rationale": "Unchanged common dependency on the exact baseline contract."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "to": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "to": "scripts/windows-dsh-runtime/prefix-validator.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "to": "scripts/windows-dsh-runtime/private-retry-tools.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/revision-request.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "to": "scripts/windows-dsh-runtime/author-execution.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/runtime-host.mjs",
+      "to": "scripts/windows-dsh-runtime/persistent-guard.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/author-execution.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/calculation-session.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/direct-user.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/final-visible-receipt.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/native-collector.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/private-retry-tools.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/revision-request.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/skill-session-policy.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/tool-router.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/user-attestation.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/session-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/visible-history.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual current-generation dependency in the generic official SDK replay and private-author family; the installed historical bundle is not modified."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/source-premises.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/source-premises.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/failure-boundary.cjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/host-initialization.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/prefix-validator.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/rejected-review.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/stream-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/tool-router.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation dependency of the optional bound check presentation or its documentation; legacy/default behavior remains explicit."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/substitution-sources.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/substitution-sources.mjs",
+      "to": "scripts/windows-dsh-runtime/source-spans.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/user-attestation.mjs",
+      "to": "scripts/windows-dsh-runtime/direct-user.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/visible-history.mjs",
+      "to": "scripts/windows-dsh-runtime/direct-user.mjs",
+      "classification": "shared_stable",
+      "rationale": "Actual relative JavaScript import inspected separately because the coupling scanner does not scan JS modules."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/prefix-validator.mjs",
+      "to": "scripts/windows-dsh-runtime/native-stream-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected explicitly; shared mechanical terminal/replay validation and start-ordinal projection."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/tool-router.mjs",
+      "to": "scripts/windows-dsh-runtime/native-stream-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected explicitly; shared mechanical terminal/replay validation and start-ordinal projection."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/retry-core.mjs",
+      "to": "scripts/windows-dsh-runtime/native-stream-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected explicitly; shared mechanical terminal/replay validation and start-ordinal projection."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/private-retry-tools.mjs",
+      "to": "scripts/windows-dsh-runtime/native-stream-contract.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual relative JavaScript import inspected explicitly; shared mechanical terminal/replay validation and start-ordinal projection."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/model-collectors.mjs",
+      "to": "scripts/windows-dsh-runtime/operation-bindings.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual new relative import in the current candidate closure; the current consumer reuses the existing shared-stable target contract. This current-to-current dependency creates no historical route or cross-generation dispatch."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/output-gate.mjs",
+      "to": "scripts/windows-dsh-runtime/calculation-request.mjs",
+      "classification": "upgrade",
+      "rationale": "Actual new relative import in the current candidate closure; the current consumer reuses the existing shared-stable target contract. This current-to-current dependency creates no historical route or cross-generation dispatch."
+    },
+    {
+      "from": "scripts/windows-dsh-runtime/native-response.mjs",
+      "to": "scripts/windows-dsh-runtime/digest.mjs",
+      "classification": "upgrade",
+      "rationale": "Current-generation private REVIEW scaffold and mechanical coverage checks reuse the unchanged shared digest contract; no historical route or new schema is introduced."
+    }
+  ],
+  "changed_boundary_classes": [
+    "persistent_schema"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "skill-terminology-registry/v1",
+  "skill_id": "personal:math-coach",
+  "terms": [
+    {
+      "canonical_id": "coaching_profile",
+      "display_name_zh": "辅导模式档案",
+      "definition_ref": "references/terminology.md#coaching_profile",
+      "semantic_layer": "skill_workflow",
+      "authority_class": "skill_owned_canonical_concept",
+      "constitutive_fields": [
+        "profile_id",
+        "disclosure_policy",
+        "allowed_assistance",
+        "stop_conditions"
+      ],
+      "aliases": [],
+      "deprecated_aliases": [],
+      "reserved_conflicts": [
+        "mathematical truth status"
+      ],
+      "introduced_in": "terminology-baseline/v1",
+      "change_policy": "semantic_change_requires_versioned_migration",
+      "visibility": "local",
+      "relations": [],
+      "history": [
+        "terminology-baseline/v1: canonicalized during the mandatory full-Skill audit"
+      ]
+    },
+    {
+      "canonical_id": "attempt_graph",
+      "display_name_zh": "学员尝试图",
+      "definition_ref": "references/terminology.md#attempt_graph",
+      "semantic_layer": "skill_workflow",
+      "authority_class": "skill_owned_canonical_concept",
+      "constitutive_fields": [
+        "nodes",
+        "edges",
+        "origins",
+        "verdicts",
+        "recovery_head"
+      ],
+      "aliases": [],
+      "deprecated_aliases": [],
+      "reserved_conflicts": [
+        "proof graph of a solved theorem"
+      ],
+      "introduced_in": "terminology-baseline/v1",
+      "change_policy": "semantic_change_requires_versioned_migration",
+      "visibility": "local",
+      "relations": [],
+      "history": [
+        "terminology-baseline/v1: canonicalized during the mandatory full-Skill audit"
+      ]
+    },
+    {
+      "canonical_id": "dsh_delivery_gate",
+      "display_name_zh": "DSH答复放行检查",
+      "definition_ref": "references/terminology.md#dsh_delivery_gate",
+      "semantic_layer": "skill_workflow",
+      "authority_class": "skill_owned_canonical_concept",
+      "constitutive_fields": [
+        "profile",
+        "source_binding",
+        "draft",
+        "review_receipts",
+        "attempt_limit",
+        "release_record"
+      ],
+      "aliases": [],
+      "deprecated_aliases": [],
+      "reserved_conflicts": [
+        "HARD_LOCK guarantee"
+      ],
+      "introduced_in": "math-coach/v1.12",
+      "change_policy": "semantic_change_requires_versioned_migration",
+      "visibility": "local",
+      "relations": [],
+      "history": [
+        "math-coach/v1.12: optional Windows DSH runtime concept; inactive in defaults",
+        "math-coach/v1.13.0: retain the original quote-only PLAN wire, null-operator check-only-v1 and public calculation-parts path; dispatch admitted internal checks to check-only-v3 with explicit current receipt selection, frozen null-verification judgment evidence, complete original-domain/condition coverage and retained historical negatives. Distinct bounded draft-only and confirmed source/task repairs never grant new scope, waive full reviews or reset limits. Default and standalone Codex behavior remain unchanged. Migration: references/windows-dsh-runtime.md#v113-check-only-presentation"
+      ]
+    },
+    {
+      "canonical_id": "dsh_request_budget",
+      "display_name_zh": "DSH请求额度账本",
+      "definition_ref": "references/terminology.md#dsh_request_budget",
+      "semantic_layer": "skill_workflow",
+      "authority_class": "skill_owned_canonical_concept",
+      "constitutive_fields": [
+        "limits",
+        "admissions",
+        "settlements",
+        "unknown_charges",
+        "owner_lock",
+        "halt_state"
+      ],
+      "aliases": [],
+      "deprecated_aliases": [],
+      "reserved_conflicts": [
+        "shared evaluation authorization"
+      ],
+      "introduced_in": "math-coach/v1.12",
+      "change_policy": "semantic_change_requires_versioned_migration",
+      "visibility": "local",
+      "relations": [],
+      "history": [
+        "math-coach/v1.12: optional Windows DSH runtime concept; inactive in defaults"
+      ]
+    }
+  ]
+}
