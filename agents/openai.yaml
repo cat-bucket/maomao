@@ -1,0 +1,4 @@
+interface:
+  display_name: "Math Coach"
+  short_description: "默认加速数学思考，也可显式切换严格无提示模式"
+  default_prompt: "Use $math-coach in the default GUIDED profile to follow the learner's route, carry out uniquely implied routine derivations, minimally correct local errors, and ask the targeted question at the first real bottleneck without replacing the route or revealing a full solution. Use $math-coach --strict for learner-provenance-only coaching. Keep the managed local Harness in its separate role-authorized HARD_LOCK boundary."
